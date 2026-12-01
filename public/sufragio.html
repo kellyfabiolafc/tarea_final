@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SOLPERU - Sufragio</title>
+
+    <!-- Bootstrap 6 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- PASO 1: Navbar -->
+
+    <nav class="navbar md:navbar-expand bg-1 border-bottom">
+
+        <div class="container">
+
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="bi bi-building"></i> SOLPERU
+            </a>
+
+            <ul class="nav navbar-nav flex-row flex-wrap gap-3">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Inicio</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="procesos.html">Procesos</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="trabajadores.html">Trabajadores</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="sufragio.html">Sufragio</a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </nav>
+
+
+    <!-- PASO 2: Contenido principal -->
+
+    <main class="container mt-5">
+
+        <h2 class="fw-bold">
+            <i class="bi bi-check2-square"></i>
+            Sistema de sufragio
+        </h2>
+
+        <p>Elija a su representante en los comités de SOLPERU.</p>
+
+        <hr>
+
+
+        <!-- PASO 3: Formulario de validación -->
+
+        <div class="card mb-4">
+
+            <div class="card-body">
+
+                <h5>Identificación del trabajador</h5>
+
+                <form id="formValidar">
+
+                    <div class="row">
+
+                        <div class="md:col-6 mb-3">
+
+                            <label for="dni" class="form-label">
+                                Número de DNI
+                            </label>
+
+                            <input
+                                type="text"
+                                id="dni"
+                                class="form-control"
+                                maxlength="8"
+                                pattern="[0-9]{8}"
+                                placeholder="Ingrese su DNI"
+                                required>
+
+                        </div>
+
+                        <div class="md:col-6 mb-3">
+
+                            <label for="procesos" class="form-label">
+                                Proceso electoral
+                            </label>
+
+                            <select
+                                id="procesos"
+                                class="form-control"
+                                required>
+
+                                <option value="">
+                                    Seleccione un proceso
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+
+                        <i class="bi bi-person-check"></i>
+                        Validar DNI
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+        <!-- PASO 4: Mostrar mensajes -->
+
+        <div id="mensaje"></div>
+
+
+        <!-- PASO 5: Mostrar candidatos del proceso -->
+
+        <div id="listaCandidatos" class="row g-3"></div>
+
+    </main>
+
+
+    <!-- PASO 6: Importar JavaScript -->
+
+    <script src="./js/sufragio.js"></script>
+
+</body>
+</html>

@@ -18,7 +18,7 @@ app.use(express.json()) //Comunicación es JSON
 
 
 //Ahora se sirve toda la carpeta "public"
-app.use(express.static(path.join(__dirname,'..', 'public')))
+app.use(express.static(path.join(__dirname,'../public')))
 
 //Habilitamos las rutas de todos los módulos (index.js)
 app.use('/api', routes)
