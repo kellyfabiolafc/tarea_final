@@ -1,174 +1,283 @@
-// PASO 1: Importar la conexión a la base de datos
 const { pool } = require("../config/database");
 
-const CAMPOS = "id, dni, apellidos, nombres";
+// PASO 1: Definir los campos de la tabla
+
+const CAMPOS = "id, dni, apellidos, nombres, genero, fechanacimiento, tipocontrato";
 
 
-// PASO 2: Validar los campos del trabajador
-
-const validarCampos = ({ dni, apellidos, nombres } = {}) => {
-    const errores = [];
-
-    // Validar el DNI
-    if (typeof dni !== "string" ||
-        dni.length !== 8 ||
-        !/^[0-9]+$/.test(dni))
-        errores.push("El DNI debe contener 8 dígitos");
-
-    // Validar los apellidos
-    if (typeof apellidos !== "string" ||
-        apellidos.trim() === "" ||
-        apellidos.length > 100)
-        errores.push("Verifique los apellidos");
-
-    // Validar los nombres
-    if (typeof nombres !== "string" ||
-        nombres.trim() === "" ||
-        nombres.length > 100)
-        errores.push("Verifique los nombres");
-
-    // Retornar todos los errores encontrados
-    return errores;
-};
-
-
-// PASO 3: Listar trabajadores
-// GET /api/trabajadores
+// PASO 2: Listar todos los trabajadores
 
 const listarTrabajadores = async (req, res) => {
     try {
-        const [trabajadores] = await pool.query(
-            `SELECT ${CAMPOS} FROM trabajadores ORDER BY id`
-        );
 
-        res.status(200).json({
+        const [rows] = await pool.query(`
+            SELECT
+                id,
+                dni,
+                apellidos,
+                nombres,
+                genero,
+                fechanacimiento,
+                tipocontrato
+            FROM trabajadores
+            ORDER BY id
+        `);
+
+        console.log(rows[0]);
+
+        res.json({
             ok: true,
-            total: trabajadores.length,
-            data: trabajadores,
+            total: rows.length,
+            data: rows
         });
 
     } catch (e) {
+
         console.error(e);
 
         res.status(500).json({
             ok: false,
-            message: "Error interno en el servidor",
+            message: "Error al listar trabajadores"
         });
+
     }
 };
 
 
-// PASO 4: Registrar un trabajador
-// POST /api/trabajadores
+// PASO 3: Obtener un trabajador por ID
 
-const crearTrabajador = async (req, res) => {
+const obtenerTrabajador = async (req, res) => {
+
     try {
-        // Validar los datos enviados desde el formulario
-        const errores = validarCampos(req.body || {});
 
-        if (errores.length > 0) {
+        const id = Number(req.params.id);
+
+        if (!Number.isSafeInteger(id) || id <= 0) {
+
             return res.status(400).json({
                 ok: false,
-                message: "Verifique los datos solicitados",
-                errores,
+                message: "ID inválido"
             });
+
         }
 
-        // Obtener los datos a registrar
-        const { dni, apellidos, nombres } = req.body;
+        const [rows] = await pool.execute(
+          ` SELECT ${CAMPOS} FROM trabajadores WHERE id = ?` ,
+            [id]
+        );
 
-        // Verificar si el DNI ya existe
-        const [existe] = await pool.execute(
+        if (rows.length === 0) {
+
+            return res.status(404).json({
+                ok: false,
+                message: "Trabajador no encontrado"
+            });
+
+        }
+
+        res.json({
+            ok: true,
+            data: rows[0]
+        });
+
+    } catch (e) {
+
+        console.error(e);
+
+        res.status(500).json({
+            ok: false,
+            message: "Error al obtener trabajador"
+        });
+
+    }
+
+};
+
+
+// PASO 4: Crear un nuevo trabajador
+
+const crearTrabajador = async (req, res) => {
+
+    try {
+
+        // Obtener los datos enviados desde el formulario
+
+        const {
+            dni,
+            apellidos,
+            nombres,
+            genero,
+            fechanacimiento,
+            tipocontrato
+        } = req.body;
+
+
+        // Validar los campos obligatorios
+
+        if (!dni || !apellidos || !nombres ||
+            !genero || !fechanacimiento || !tipocontrato) {
+
+            return res.status(400).json({
+                ok: false,
+                message: "Todos los campos son obligatorios"
+            });
+
+        }
+
+
+        // Validar el DNI
+
+        if (typeof dni !== "string" || !/^[0-9]{8}$/.test(dni)) {
+
+            return res.status(400).json({
+                ok: false,
+                message: "El DNI debe tener 8 dígitos"
+            });
+
+        }
+
+
+        // Validar nombres y apellidos
+
+        if (typeof nombres !== "string" ||
+            typeof apellidos !== "string" ||
+            !nombres.trim() ||
+            !apellidos.trim() ||
+            nombres.length > 100 ||
+            apellidos.length > 100) {
+
+            return res.status(400).json({
+                ok: false,
+                message: "Nombres o apellidos inválidos"
+            });
+
+        }
+
+
+        // Validar el género
+
+        if (genero !== "M" && genero !== "F") {
+
+            return res.status(400).json({
+                ok: false,
+                message: "El género debe ser M o F"
+            });
+
+        }
+
+
+        // Validar el tipo de contrato
+
+        if (tipocontrato !== "directo" &&
+            tipocontrato !== "tercero") {
+
+            return res.status(400).json({
+                ok: false,
+                message: "Tipo de contrato inválido"
+            });
+
+        }
+
+
+        // Validar la fecha de nacimiento
+
+        const fecha = new Date(fechanacimiento);
+
+        if (typeof fechanacimiento !== "string" ||
+            !/^\d{4}-\d{2}-\d{2}$/.test(fechanacimiento) ||
+            isNaN(fecha.getTime()) ||
+            fecha.toISOString().slice(0, 10) !== fechanacimiento ||
+            fecha > new Date()) {
+
+            return res.status(400).json({
+                ok: false,
+                message: "Fecha de nacimiento inválida"
+            });
+
+        }
+
+
+        // Verificar si el DNI ya está registrado
+
+        const [trabajadores] = await pool.execute(
             "SELECT id FROM trabajadores WHERE dni = ?",
             [dni]
         );
 
-        if (existe.length > 0) {
+        if (trabajadores.length > 0) {
+
             return res.status(409).json({
                 ok: false,
-                message: "El DNI ya está registrado",
+                message: "El DNI ya está registrado"
             });
+
         }
 
-        // Registrar al trabajador
-        const consulta =
-            "INSERT INTO trabajadores (dni, apellidos, nombres) VALUES (?, ?, ?)";
 
-        const [registro] = await pool.execute(consulta, [
-            dni,
-            apellidos.trim(),
-            nombres.trim(),
-        ]);
+        // Insertar el nuevo trabajador
+
+        const [resultado] = await pool.execute(
+
+            `INSERT INTO trabajadores
+            (dni, apellidos, nombres, genero,
+            fechanacimiento, tipocontrato)
+            VALUES (?, ?, ?, ?, ?, ?)`,
+
+            [
+                dni,
+                apellidos.trim(),
+                nombres.trim(),
+                genero,
+                fechanacimiento,
+                tipocontrato
+            ]
+
+        );
+
+
+        // Mostrar mensaje de éxito
 
         res.status(201).json({
             ok: true,
-            id: registro.insertId,
             message: "Trabajador registrado correctamente",
+            data: {
+                id: resultado.insertId,
+                dni,
+                apellidos: apellidos.trim(),
+                nombres: nombres.trim(),
+                genero,
+                fechanacimiento,
+                tipocontrato
+            }
         });
 
     } catch (e) {
+
         console.error(e);
 
-        // Controlar DNI duplicados
         if (e.code === "ER_DUP_ENTRY") {
+
             return res.status(409).json({
                 ok: false,
-                message: "El DNI ya está registrado",
+                message: "El DNI ya está registrado"
             });
+
         }
 
         res.status(500).json({
             ok: false,
-            message: "Error interno en el servidor",
+            message: "Error al registrar trabajador"
         });
+
     }
+
 };
 
-// Obtener un trabajador mediante su ID
-const obtenerTrabajador = async (req, res) => {
-    try {
-        // Obtener el ID enviado mediante la URL
-        const id = Number(req.params.id);
 
-        // Validar el ID
-        if (!Number.isSafeInteger(id) || id <= 0) {
-            return res.status(400).json({
-                ok: false,
-                message: "El ID no puede ser negativo o cero",
-            });
-        }
-
-        // Buscar al trabajador
-        const [registro] = await pool.execute(
-            "SELECT * FROM trabajadores WHERE id = ?",
-            [id]
-        );
-
-        // Verificar si existe el trabajador
-        if (registro.length === 0) {
-            return res.status(404).json({
-                ok: false,
-                message: "No existe el trabajador",
-            });
-        }
-
-        res.status(200).json({
-            ok: true,
-            data: registro[0],
-        });
-
-    } catch (e) {
-        console.error(e);
-
-        res.status(500).json({
-            ok: false,
-            message: "Error interno en el servidor",
-        });
-    }
-};
 // PASO 5: Exportar las funciones
+
 module.exports = {
     listarTrabajadores,
     obtenerTrabajador,
-    crearTrabajador,
+    crearTrabajador
 };

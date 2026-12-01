@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es" data-bs-theme="light">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,6 +17,7 @@
 
     <!-- PASO 1: Navbar -->
     <nav class="navbar md:navbar-expand bg-1 border-bottom">
+
         <div class="container">
 
             <a class="navbar-brand fw-bold" href="index.html">
@@ -23,6 +25,7 @@
             </a>
 
             <ul class="navbar-nav flex-row flex-wrap gap-3">
+
                 <li class="nav-item">
                     <a class="nav-link" href="index.html">Inicio</a>
                 </li>
@@ -38,20 +41,24 @@
                 <li class="nav-item">
                     <a class="nav-link" href="sufragio.html">Sufragio</a>
                 </li>
+
             </ul>
 
         </div>
+
     </nav>
 
     <!-- PASO 2: Contenido principal -->
     <main class="container mt-4">
 
         <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
             <h2>Trabajadores</h2>
 
             <button type="button" id="btnNuevo" class="btn btn-primary">
                 <i class="bi bi-person-plus"></i> Nuevo trabajador
             </button>
+
         </div>
 
         <p>Consulte y registre trabajadores de SOLPERU.</p>
@@ -60,15 +67,20 @@
 
         <!-- PASO 3: Buscador -->
         <div class="mb-3">
-            <label for="buscar" class="form-label">Buscar trabajador</label>
+
+            <label for="buscar" class="form-label">
+                Buscar trabajador
+            </label>
 
             <input type="search" id="buscar" class="form-control"
                 placeholder="Ingrese DNI, apellidos o nombres">
+
         </div>
 
         <!-- PASO 4: Tabla de trabajadores -->
         <div class="table-responsive">
-            <table class="table table-bordered table-striped table-hover">
+
+            <table class="table table-bordered table-striped table-hover align-middle">
 
                 <thead>
                     <tr>
@@ -76,12 +88,16 @@
                         <th>DNI</th>
                         <th>Apellidos</th>
                         <th>Nombres</th>
+                        <th>Género</th>
+                        <th>Fecha de nacimiento</th>
+                        <th>Tipo de contrato</th>
                     </tr>
                 </thead>
 
                 <tbody id="tablaTrabajadores"></tbody>
 
             </table>
+
         </div>
 
         <p id="totalTrabajadores" class="fw-bold"></p>
@@ -92,34 +108,97 @@
     <dialog id="dialogTrabajador" class="border rounded p-4">
 
         <h4>Registrar trabajador</h4>
+
         <hr>
 
         <form id="formTrabajador">
 
+            <!-- DNI -->
             <div class="mb-3">
+
                 <label for="dni" class="form-label">DNI</label>
 
                 <input type="text" id="dni" class="form-control"
-                    maxlength="8" pattern="[0-9]{8}" required>
+                    maxlength="8" pattern="[0-9]{8}"
+                    inputmode="numeric" required>
+
             </div>
 
+            <!-- Apellidos -->
             <div class="mb-3">
-                <label for="apellidos" class="form-label">Apellidos</label>
 
-                <input type="text" id="apellidos" class="form-control"
-                    maxlength="100" required>
+                <label for="apellidos" class="form-label">
+                    Apellidos
+                </label>
+
+                <input type="text" id="apellidos"
+                    class="form-control" maxlength="100" required>
+
             </div>
 
+            <!-- Nombres -->
             <div class="mb-3">
-                <label for="nombres" class="form-label">Nombres</label>
 
-                <input type="text" id="nombres" class="form-control"
-                    maxlength="100" required>
+                <label for="nombres" class="form-label">
+                    Nombres
+                </label>
+
+                <input type="text" id="nombres"
+                    class="form-control" maxlength="100" required>
+
             </div>
 
+            <!-- Género -->
+            <div class="mb-3">
+
+                <label for="genero" class="form-label">
+                    Género
+                </label>
+
+                <select id="genero" class="form-control" required>
+
+                    <option value="">Seleccione género</option>
+                    <option value="M">Masculino</option>
+                    <option value="F">Femenino</option>
+
+                </select>
+
+            </div>
+
+            <!-- Fecha de nacimiento -->
+            <div class="mb-3">
+
+                <label for="fechanacimiento" class="form-label">
+                    Fecha de nacimiento
+                </label>
+
+                <input type="date" id="fechanacimiento"
+                    class="form-control" required>
+
+            </div>
+
+            <!-- Tipo de contrato -->
+            <div class="mb-3">
+
+                <label for="tipocontrato" class="form-label">
+                    Tipo de contrato
+                </label>
+
+                <select id="tipocontrato" class="form-control" required>
+
+                    <option value="">Seleccione contrato</option>
+                    <option value="directo">Directo</option>
+                    <option value="tercero">Tercero</option>
+
+                </select>
+
+            </div>
+
+            <!-- Botones del formulario -->
             <div class="d-flex justify-content-end gap-2">
 
-                <button type="button" id="btnCancelar" class="btn btn-secondary">
+                <button type="button" id="btnCancelar"
+                    class="btn btn-secondary">
                     Cancelar
                 </button>
 
@@ -137,4 +216,5 @@
     <script src="./js/trabajadores.js"></script>
 
 </body>
+
 </html>
