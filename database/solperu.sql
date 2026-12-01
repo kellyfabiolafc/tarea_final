@@ -1,6 +1,8 @@
+-- SOLPERU 
+
 -- CREAR BASE DE DATOS
 
-CREATE DATABASE solperu;
+CREATE DATABASE solperu CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE solperu;
 
 
@@ -27,6 +29,9 @@ CREATE TABLE trabajadores (
     dni CHAR(8) NOT NULL UNIQUE,
     apellidos VARCHAR(100) NOT NULL,
     nombres VARCHAR(100) NOT NULL,
+    genero CHAR(1) NOT NULL,
+    fechanacimiento DATE NOT NULL,
+    tipocontrato ENUM('directo', 'tercero') NOT NULL,
     create_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
@@ -92,39 +97,39 @@ VALUES
 -- REGISTRAR 29 TRABAJADORES
 
 INSERT INTO trabajadores
-(dni, apellidos, nombres)
+(dni, apellidos, nombres, genero, fechanacimiento, tipocontrato)
 VALUES
 -- TRABAJADORES CANDIDATOS
-('70000001', 'Mendoza Torres', 'Carlos'),
-('70000002', 'Flores Ramos', 'María'),
-('70000003', 'García López', 'Luis'),
-('70000004', 'Pérez Castro', 'Ana'),
-('70000005', 'Díaz Rojas', 'Pedro'),
-('70000006', 'Vargas Ruiz', 'Rosa'),
-('70000007', 'Ramírez Silva', 'Jorge'),
-('70000008', 'Castillo Vega', 'Elena'),
-('70000009', 'Morales Sánchez', 'Miguel'),
+('70000001', 'Mendoza Torres', 'Carlos', 'M', '1985-03-15', 'directo'),
+('70000002', 'Flores Ramos', 'María', 'F', '1990-07-20', 'directo'),
+('70000003', 'García López', 'Luis', 'M', '1988-05-12', 'tercero'),
+('70000004', 'Pérez Castro', 'Ana', 'F', '1992-08-25', 'directo'),
+('70000005', 'Díaz Rojas', 'Pedro', 'M', '1987-02-10', 'tercero'),
+('70000006', 'Vargas Ruiz', 'Rosa', 'F', '1995-11-18', 'directo'),
+('70000007', 'Ramírez Silva', 'Jorge', 'M', '1989-04-22', 'directo'),
+('70000008', 'Castillo Vega', 'Elena', 'F', '1993-09-14', 'tercero'),
+('70000009', 'Morales Sánchez', 'Miguel', 'M', '1986-06-30', 'directo'),
 -- TRABAJADORES NO CANDIDATOS
-('70000010', 'Torres Medina', 'José'),
-('70000011', 'Quispe Huamán', 'Lucía'),
-('70000012', 'Rojas Flores', 'Daniel'),
-('70000013', 'Salazar Núñez', 'Andrea'),
-('70000014', 'Gómez Vargas', 'Ricardo'),
-('70000015', 'Herrera Cruz', 'Patricia'),
-('70000016', 'Chávez Reyes', 'Fernando'),
-('70000017', 'Vásquez León', 'Gabriela'),
-('70000018', 'Paredes Soto', 'David'),
-('70000019', 'Cabrera Ortiz', 'Valeria'),
-('70000020', 'Navarro Romero', 'Antonio'),
-('70000021', 'Aguilar Campos', 'Carmen'),
-('70000022', 'Molina Santos', 'Diego'),
-('70000023', 'Espinoza Reyes', 'Diana'),
-('70000024', 'Medina Castillo', 'Roberto'),
-('70000025', 'Alvarado Ruiz', 'Isabel'),
-('70000026', 'Cárdenas Ponce', 'Manuel'),
-('70000027', 'Fuentes Ríos', 'Camila'),
-('70000028', 'Guerrero Díaz', 'Javier'),
-('70000029', 'Palacios Vera', 'Sofía');
+('70000010', 'Torres Medina', 'José', 'M', '1998-01-12', 'directo'),
+('70000011', 'Quispe Huamán', 'Lucía', 'F', '1996-02-18', 'tercero'),
+('70000012', 'Rojas Flores', 'Daniel', 'M', '1994-03-25', 'directo'),
+('70000013', 'Salazar Núñez', 'Andrea', 'F', '1999-04-16', 'tercero'),
+('70000014', 'Gómez Vargas', 'Ricardo', 'M', '1988-05-20', 'directo'),
+('70000015', 'Herrera Cruz', 'Patricia', 'F', '1991-06-15', 'directo'),
+('70000016', 'Chávez Reyes', 'Fernando', 'M', '1997-07-23', 'tercero'),
+('70000017', 'Vásquez León', 'Gabriela', 'F', '1995-08-11', 'directo'),
+('70000018', 'Paredes Soto', 'David', 'M', '1993-09-17', 'tercero'),
+('70000019', 'Cabrera Ortiz', 'Valeria', 'F', '2000-10-08', 'directo'),
+('70000020', 'Navarro Romero', 'Antonio', 'M', '1987-11-21', 'directo'),
+('70000021', 'Aguilar Campos', 'Carmen', 'F', '1992-12-14', 'tercero'),
+('70000022', 'Molina Santos', 'Diego', 'M', '1998-01-19', 'directo'),
+('70000023', 'Espinoza Reyes', 'Diana', 'F', '1996-02-24', 'tercero'),
+('70000024', 'Medina Castillo', 'Roberto', 'M', '1989-03-10', 'directo'),
+('70000025', 'Alvarado Ruiz', 'Isabel', 'F', '1994-04-28', 'directo'),
+('70000026', 'Cárdenas Ponce', 'Manuel', 'M', '1990-05-13', 'tercero'),
+('70000027', 'Fuentes Ríos', 'Camila', 'F', '2001-06-07', 'directo'),
+('70000028', 'Guerrero Díaz', 'Javier', 'M', '1997-07-16', 'tercero'),
+('70000029', 'Palacios Vera', 'Sofía', 'F', '1999-08-29', 'directo');
 
 
 -- REGISTRAR 9 CANDIDATOS
@@ -187,45 +192,10 @@ VALUES
 (9, 'Promover certificaciones profesionales'),
 (9, 'Desarrollar habilidades laborales');
 
--- MODIFICAR TABLA
-ALTER TABLE trabajadores
-ADD COLUMN genero CHAR(1) NULL AFTER nombres,
-ADD COLUMN fechanacimiento DATE NULL AFTER genero,
-ADD COLUMN tipocontrato ENUM('directo', 'tercero') NULL AFTER fechanacimiento;
-
--- ACTUALIZAR LOS 9 TRABAJADORES CANDIDATOS
-
-UPDATE trabajadores SET genero='M', fechanacimiento='1985-03-15', tipocontrato='directo' WHERE id=1;
-UPDATE trabajadores SET genero='F', fechanacimiento='1990-07-20', tipocontrato='directo' WHERE id=2;
-UPDATE trabajadores SET genero='M', fechanacimiento='1988-05-12', tipocontrato='tercero' WHERE id=3;
-UPDATE trabajadores SET genero='F', fechanacimiento='1992-08-25', tipocontrato='directo' WHERE id=4;
-UPDATE trabajadores SET genero='M', fechanacimiento='1987-02-10', tipocontrato='tercero' WHERE id=5;
-UPDATE trabajadores SET genero='F', fechanacimiento='1995-11-18', tipocontrato='directo' WHERE id=6;
-UPDATE trabajadores SET genero='M', fechanacimiento='1989-04-22', tipocontrato='directo' WHERE id=7;
-UPDATE trabajadores SET genero='F', fechanacimiento='1993-09-14', tipocontrato='tercero' WHERE id=8;
-UPDATE trabajadores SET genero='M', fechanacimiento='1986-06-30', tipocontrato='directo' WHERE id=9;
-
-
--- ACTUALIZAR LOS 20 TRABAJADORES NO CANDIDATOS
-
-UPDATE trabajadores SET genero='M', fechanacimiento='1998-01-12', tipocontrato='directo' WHERE id=10;
-UPDATE trabajadores SET genero='F', fechanacimiento='1996-02-18', tipocontrato='tercero' WHERE id=11;
-UPDATE trabajadores SET genero='M', fechanacimiento='1994-03-25', tipocontrato='directo' WHERE id=12;
-UPDATE trabajadores SET genero='F', fechanacimiento='1999-04-16', tipocontrato='tercero' WHERE id=13;
-UPDATE trabajadores SET genero='M', fechanacimiento='1988-05-20', tipocontrato='directo' WHERE id=14;
-UPDATE trabajadores SET genero='F', fechanacimiento='1991-06-15', tipocontrato='directo' WHERE id=15;
-UPDATE trabajadores SET genero='M', fechanacimiento='1997-07-23', tipocontrato='tercero' WHERE id=16;
-UPDATE trabajadores SET genero='F', fechanacimiento='1995-08-11', tipocontrato='directo' WHERE id=17;
-UPDATE trabajadores SET genero='M', fechanacimiento='1993-09-17', tipocontrato='tercero' WHERE id=18;
-UPDATE trabajadores SET genero='F', fechanacimiento='2000-10-08', tipocontrato='directo' WHERE id=19;
-UPDATE trabajadores SET genero='M', fechanacimiento='1987-11-21', tipocontrato='directo' WHERE id=20;
-UPDATE trabajadores SET genero='F', fechanacimiento='1992-12-14', tipocontrato='tercero' WHERE id=21;
-UPDATE trabajadores SET genero='M', fechanacimiento='1998-01-19', tipocontrato='directo' WHERE id=22;
-UPDATE trabajadores SET genero='F', fechanacimiento='1996-02-24', tipocontrato='tercero' WHERE id=23;
-UPDATE trabajadores SET genero='M', fechanacimiento='1989-03-10', tipocontrato='directo' WHERE id=24;
-UPDATE trabajadores SET genero='F', fechanacimiento='1994-04-28', tipocontrato='directo' WHERE id=25;
-UPDATE trabajadores SET genero='M', fechanacimiento='1990-05-13', tipocontrato='tercero' WHERE id=26;
-UPDATE trabajadores SET genero='F', fechanacimiento='2001-06-07', tipocontrato='directo' WHERE id=27;
-UPDATE trabajadores SET genero='M', fechanacimiento='1997-07-16', tipocontrato='tercero' WHERE id=28;
-UPDATE trabajadores SET genero='F', fechanacimiento='1999-08-29', tipocontrato='directo' WHERE id=29;
-
+-- VERIFICAR LOS REGISTROS
+SELECT * FROM trabajadores ORDER BY id;
+SELECT COUNT(*) AS total_procesos FROM procesos;
+SELECT COUNT(*) AS total_trabajadores FROM trabajadores;
+SELECT COUNT(*) AS total_candidatos FROM candidatos;
+SELECT COUNT(*) AS total_propuestas FROM propuestas;
+SELECT COUNT(*) AS total_sufragios FROM sufragios;

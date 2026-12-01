@@ -15,7 +15,7 @@ const listarProcesos = async () => {
         const resultado = await respuesta.json();
 
         if (!resultado.ok) {
-            alert(resultado.message);
+            mostrarError(resultado.message);
             return;
         }
 
@@ -32,7 +32,7 @@ const listarProcesos = async () => {
 
     } catch (e) {
         console.error(e);
-        alert("Error al listar procesos");
+        mostrarError("Error al listar procesos");
     }
 
 };
@@ -70,7 +70,7 @@ const listarResultados = async () => {
         const resultado = await respuesta.json();
 
         if (!resultado.ok) {
-            alert(resultado.message);
+            mostrarError(resultado.message);
             return;
         }
 
@@ -110,7 +110,7 @@ const listarResultados = async () => {
 
     } catch (e) {
         console.error(e);
-        alert("Error al listar resultados");
+        mostrarError("Error al listar resultados");
     }
 
 };

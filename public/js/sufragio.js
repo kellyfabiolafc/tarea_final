@@ -21,7 +21,7 @@ const listarProcesos = async () => {
         const resultado = await respuesta.json();
 
         if (!resultado.ok) {
-            alert(resultado.message);
+            mostrarError(resultado.message);
             return;
         }
 
@@ -47,7 +47,7 @@ const listarProcesos = async () => {
 
     } catch (e) {
         console.error(e);
-        alert("Error al listar procesos");
+        mostrarError("Error al listar procesos");
     }
 };
 
@@ -158,7 +158,7 @@ const listarCandidatos = async () => {
 
         // Obtener los candidatos
         const respuesta = await fetch(
-          `  /api/candidatos/proceso/${proceso}`
+          `/api/candidatos/proceso/${proceso}`
         );
 
         const resultado = await respuesta.json();
@@ -181,7 +181,7 @@ const listarCandidatos = async () => {
 
             // Obtener las propuestas del candidato
             const respuestaPropuestas = await fetch(
-              ` /api/propuestas/candidato/${candidato.id}` 
+              `/api/propuestas/candidato/${candidato.id}` 
             );
 
             const propuestas = await respuestaPropuestas.json();
@@ -287,12 +287,13 @@ const registrarSufragio = async (candidato) => {
     }
 
     // Solicitar confirmación al trabajador
-    const confirmar = confirm(
-       `¿Está seguro de votar por ${candidato.nombres} ${candidato.apellidos}?` 
+    const confirmar = await mostrarAviso(
+        "Confirmar sufragio",
+       `¿Está seguro de votar por ${candidato.nombres} ${candidato.apellidos}? Una vez registrado, no podrá modificar su voto.`, "confirmar" 
     );
 
     // Si cancela, no se registra el voto
-    if (!confirmar) return;
+    if (!confirmar || !dniValidado || !procesoValidado || registrandoVoto) return;
 
     registrandoVoto = true;
 
@@ -300,7 +301,7 @@ const registrarSufragio = async (candidato) => {
     dni.disabled = true;
     procesos.disabled = true;
 
-    const botones = document.querySelectorAll("button");
+    const botones = document.querySelectorAll("main button");
 
     botones.forEach(boton => boton.disabled = true);
 
@@ -344,9 +345,9 @@ const registrarSufragio = async (candidato) => {
         limpiarValidacion();
 
         // Mostrar mensaje de éxito
-        mostrarMensaje(
-            "¡Sufragio registrado correctamente!",
-            "success"
+        mostrarExito(
+            "¡Voto registrado!",
+            "Su sufragio ha sido registrado correctamente. Gracias por participar."
         );
 
     } catch (e) {

@@ -15,7 +15,7 @@ const listarProcesos = async () => {
         const resultado = await respuesta.json();
 
         if (!resultado.ok) {
-            alert(resultado.message);
+            mostrarError(resultado.message);
             return;
         }
 
@@ -72,7 +72,7 @@ const listarProcesos = async () => {
 
     } catch (e) {
         console.error(e);
-        alert("Error al listar procesos");
+        mostrarError("Error al listar procesos");
     }
 };
 
@@ -90,7 +90,7 @@ const listarCandidatos = async (id, objetivo) => {
         const resultado = await respuesta.json();
 
         if (!resultado.ok) {
-            alert(resultado.message);
+            mostrarError(resultado.message);
             return;
         }
 
@@ -156,7 +156,7 @@ const listarCandidatos = async (id, objetivo) => {
 
     } catch (e) {
         console.error(e);
-        alert("Error al listar candidatos");
+        mostrarError("Error al listar candidatos");
     }
 };
 

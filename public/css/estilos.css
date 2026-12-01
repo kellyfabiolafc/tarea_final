@@ -1,135 +1,120 @@
-body {
-    font-family: Arial, sans-serif;
-    background-color: #f4f6f8; /* Color de fondo gris claro institucional */
-    margin: 0;
-    padding: 0;
-    color: #333; /* Color de texto principal legible */
+/* SOLPERU — capa visual compartida sobre Bootstrap 6 */
+:root {
+    --sol-ink: #172b43;
+    --sol-muted: #526579;
+    --sol-blue: #1758a4;
+    --sol-border: #dce4ed;
+    --sol-bg: #f5f7fa;
+    --sol-radius: 12px;
+}
+body.solperu-app {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--sol-bg);
+    color: var(--sol-ink);
+    min-height: 100vh;
+    line-height: 1.55;
+}
+.sol-navbar { background: #fff; padding: .85rem 0; border-color: var(--sol-border) !important; }
+.sol-nav-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem 1.5rem; }
+.sol-brand { color: var(--sol-ink); letter-spacing: .07em; font-size: 1.15rem; display: inline-flex; align-items: center; gap: .55rem; }
+.sol-brand i { color: var(--sol-blue); font-size: 1.35rem; }
+.sol-nav-links { display: flex; flex-wrap: wrap; margin: 0; }
+.sol-navbar .nav-link { color: var(--sol-muted); padding: .55rem .85rem; border-radius: 8px; font-weight: 500; font-size: .92rem; }
+.sol-navbar .nav-link:hover { background: #f1f5fa; color: var(--sol-blue); }
+.sol-navbar .nav-link.active { color: #174e93; background: #e9f1fc; font-weight: 650; }
+.sol-main { max-width: 1320px; padding-top: 2.5rem !important; padding-bottom: 3rem !important; }
+.sol-title { font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.035em; margin-bottom: .45rem; }
+.sol-title i { color: var(--sol-blue); margin-right: .25rem; }
+.sol-description { color: var(--sol-muted); margin-bottom: 1rem; }
+.sol-divider { border: 0; border-top: 1px solid var(--sol-border); opacity: 1; margin: 1.4rem 0; }
+.sol-filter { margin-bottom: 1.5rem !important; }
+.sol-filter-field, .sol-search { max-width: 520px; }
+.form-label { color: var(--sol-ink); font-weight: 600; font-size: .9rem; margin-bottom: .45rem; }
+.solperu-app .form-control, .solperu-app .form-select { background-color: #fff; color: var(--sol-ink); border: 1px solid #c8d4e1; border-radius: 8px; min-height: 44px; padding: .65rem .85rem; font-size: .95rem; }
+.solperu-app .form-control:focus, .solperu-app .form-select:focus { border-color: var(--sol-blue); box-shadow: 0 0 0 3px #1758a41c; outline: none; }
+.solperu-app select { cursor: pointer; }
+.solperu-app .btn { border-radius: 8px; font-weight: 600; padding: .6rem 1rem; font-size: .9rem; }
+.solperu-app .btn-primary { background: var(--sol-blue); border-color: var(--sol-blue); color: #fff; }
+.solperu-app .btn-primary:hover { background: #11447f; border-color: #11447f; }
+.solperu-app .btn-success { background: #166b52; border-color: #166b52; color: #fff; }
+.solperu-app .btn-success:hover { background: #105640; border-color: #105640; }
+.solperu-app :focus-visible { outline: 3px solid #2774cf; outline-offset: 3px; }
+.sol-table-panel { border: 1px solid var(--sol-border); border-radius: var(--sol-radius); background: #fff; overflow-x: auto; box-shadow: 0 2px 8px #172b4306; }
+.sol-table { margin: 0 !important; width: 100%; font-size: .9rem; color: var(--sol-ink); }
+.sol-table th { background: #edf2f8; color: #3b5067; font-weight: 650; font-size: .79rem; letter-spacing: .015em; white-space: nowrap; padding: .95rem 1rem; border-bottom: 1px solid var(--sol-border); }
+.sol-table td { padding: .9rem 1rem; border-bottom: 1px solid #e9eef4; vertical-align: middle; }
+.sol-table tbody tr:last-child td { border-bottom: 0; }
+.sol-table tbody tr:hover td { background: #f8fafd; }
+.sol-table td[colspan] { padding: 2.5rem 1rem; color: var(--sol-muted); }
+.sol-total { color: var(--sol-muted); font-size: .9rem; margin-top: 1rem; }
+.sol-total:empty, .sol-detail-title:empty { display: none; }
+.sol-form-panel, #listaCandidatos .card, .tarjeta-candidato, .tarjeta-proceso { border: 1px solid var(--sol-border); border-radius: var(--sol-radius); background: #fff; box-shadow: 0 2px 8px #172b4306; }
+.sol-form-panel { max-width: 820px; }
+.sol-form-panel .card-body, #listaCandidatos .card-body { padding: 1.5rem; }
+#listaCandidatos .card-body { display: flex; flex-direction: column; }
+#listaCandidatos .card-body button { margin-top: auto; }
+#listaCandidatos .propuestas { color: var(--sol-muted); padding-left: 1.2rem; }
+#listaCandidatos .propuestas li { margin-bottom: .5rem; }
+#listaCandidatos .nombre { font-weight: 650; }
+#listaCandidatos .slogan { color: var(--sol-blue) !important; }
+.sol-detail-title { font-weight: 650; margin-bottom: 1rem; }
+.sol-dialog { width: min(540px, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); overflow-y: auto; background: #fff; color: var(--sol-ink); border: 1px solid var(--sol-border) !important; border-radius: 16px !important; box-shadow: 0 20px 60px #172b4330; }
+.sol-dialog::backdrop { background: #172b4370; }
+.sol-dialog h4 { font-weight: 700; }
+.sol-dialog form { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem 1rem; }
+.sol-dialog form > div { margin-bottom: 0 !important; min-width: 0; }
+.sol-dialog form > div:last-child { grid-column: 1 / -1; margin-top: .5rem; }
+.solperu-app .alert { border-radius: 8px; }
+/* Clases existentes utilizadas por el JavaScript anterior */
+.oculto { display: none !important; }
+.error { color: #b42318; font-weight: 600; margin-top: .75rem; }
+.contenedor { max-width: 1320px; margin: 2rem auto; padding: 1.5rem; }
+.seccion { margin: 1.25rem 0; }
+.btn-secundario { background: #526579; color: #fff; }
+.tarjeta-candidato, .tarjeta-proceso { padding: 1.25rem; margin-bottom: 1rem; }
+@media (min-width: 768px) {
+    .sol-form-field { flex: 0 0 50%; width: 50%; }
+    #listaCandidatos > div { flex: 0 0 33.3333%; width: 33.3333%; }
+}
+@media (max-width: 767px) {
+    .sol-nav-inner { justify-content: flex-start; }
+    .sol-nav-links { width: 100%; gap: .2rem !important; }
+    .sol-navbar .nav-link { padding: .5rem .55rem; font-size: .85rem; }
+    .sol-main { padding-top: 1.5rem !important; }
+    .sol-dialog form { grid-template-columns: 1fr; }
+    .sol-form-panel .card-body { padding: 1rem; }
 }
 
-/* Contenedor principal centrado para todas las vistas */
-.contenedor {
-    max-width: 850px;
-    margin: 30px auto;
-    background: #ffffff;
-    padding: 30px;
-    border: 1px solid #ccc;
-    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.05); /* Sombra suave para efecto tarjeta */
-}
+/* Prioridad escritorio: ancho compartido y tarjetas alineadas */
+.solperu-app .sol-main { width: 94%; max-width: 1680px; margin-inline: auto; }
+.solperu-app .sol-search, .solperu-app #buscar { width: 100%; max-width: none !important; }
+.solperu-app .sol-search { margin-bottom: 1.4rem !important; }
+.solperu-app #buscar { display: block; min-height: 46px; }
+.solperu-app #listaCandidatos { display: grid !important; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; width: 100%; margin: 1.25rem 0 0; }
+.solperu-app #listaCandidatos:empty { display: none !important; }
+.solperu-app #listaCandidatos > div { width: 100% !important; max-width: 100% !important; min-width: 0; margin: 0; padding: 0; }
+.solperu-app #listaCandidatos .card { width: 100%; height: 100%; }
+.solperu-app .sol-form-panel { max-width: none; width: 100%; }
+.solperu-app .sol-table td.text-success { color: #166b52 !important; }
+.solperu-app .sol-table td.text-danger { color: #b42318 !important; }
+.solperu-app .sol-table .btn-outline-primary { background: #eef4fb; color: #1758a4; border: 1px solid #c8d9ef; }
+.solperu-app .sol-table .btn-outline-primary:hover { background: #dceafa; }
+@media (max-width: 991px) { .solperu-app #listaCandidatos { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 575px) { .solperu-app .sol-main { width: 100%; } .solperu-app #listaCandidatos { grid-template-columns: 1fr; } }
+/* Modal de éxito nativo, con estilos Bootstrap y capa institucional */
+.sol-success-dialog { width: min(440px,calc(100% - 32px)); max-height: calc(100dvh - 32px); overflow: auto; padding: 12px; margin: auto; background: white; color: var(--sol-ink); border-radius: 18px; }
+.sol-success-dialog::backdrop { background: #172b4370; backdrop-filter: blur(3px); }
+.sol-success-icon { display: grid; place-items: center; width: 78px; height: 78px; margin: 0 auto; border-radius: 50%; background: #e7f6ee; color: #166b52; font-size: 38px; }
+#tituloExito { font-size: 1.5rem; }
+#mensajeExito { color: var(--sol-muted); line-height: 1.6; }
+.sol-success-dialog .btn { min-height: 46px; }
 
-/* ==========================================================
-   2. BARRA DE NAVEGACIÓN SUPERIOR (MENU NAVBAR)
-   ================================================---------- */
-.navbar {
-    background-color: #004080; /* Azul corporativo institucional */
-    overflow: hidden;
-    padding: 0 20px;
-}
-
-/* Enlaces del menú superior */
-.navbar a {
-    float: left;
-    display: block;
-    color: white;
-    text-align: center;
-    padding: 14px 18px;
-    text-decoration: none;
-    font-weight: bold;
-    font-size: 15px;
-}
-
-/* Efecto hover y clase activa para la página actual */
-.navbar a:hover, .navbar a.activo {
-    background-color: #002b5c; /* Azul más oscuro al pasar el cursor */
-}
-
-/* ==========================================================
-   3. SECCIONES Y BLOQUES DE CONTENIDO
-   ================================================---------- */
-.seccion {
-    margin: 20px 0;
-}
-
-/* Clase útil para ocultar elementos dinámicamente en JavaScript */
-.oculto {
-    display: none !important;
-}
-
-/* Mensajes de error o validación (ej. DNI no encontrado o ya votó) */
-.error {
-    color: #d93025; /* Rojo alerta */
-    font-weight: bold;
-    margin-top: 10px;
-}
-
-/* ==========================================================
-   4. FORMULARIOS, CAMPOS DE TEXTO Y BOTONES
-   ================================================---------- */
-input[type="text"] {
-    padding: 10px;
-    font-size: 16px;
-    width: 220px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-}
-
-/* Estilo general para botones primarios */
-button {
-    padding: 10px 16px;
-    font-size: 15px;
-    cursor: pointer;
-    background-color: #0056b3;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    font-weight: bold;
-}
-
-button:hover {
-    background-color: #004085;
-}
-
-/* Botón secundario (ej. Cancelar o Salir) */
-.btn-secundario {
-    background-color: #6c757d; /* Gris secundario */
-    margin-top: 15px;
-}
-
-.btn-secundario:hover {
-    background-color: #545b62;
-}
-
-/* ==========================================================
-   5. TABLAS DE DATOS (Resultados y Padrón de Trabajadores)
-   ================================================---------- */
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 15px;
-}
-
-th, td {
-    border: 1px solid #ddd;
-    padding: 10px 12px;
-    text-align: left;
-}
-
-th {
-    background-color: #eef3f7; /* Encabezado de tabla con tono claro */
-    color: #003366;
-}
-
-tr:nth-child(even) {
-    background-color: #fafafa; /* Efecto cebra para mejor legibilidad */
-}
-
-/* ==========================================================
-   6. TARJETAS DINÁMICAS (Procesos y Candidatos)
-   ================================================---------- */
-.tarjeta-candidato, .tarjeta-proceso {
-    border: 1px solid #ccc;
-    padding: 18px;
-    margin-bottom: 15px;
-    background: #fafafa;
-    border-left: 5px solid #0056b3; /* Franja lateral decorativa */
-    border-radius: 4px;
-}
+/* Avisos institucionales */
+.sol-notice[data-tipo="error"] .sol-success-icon { background:#fcebea; color:#b42318; }
+.sol-notice[data-tipo="confirmar"] .sol-success-icon { background:#e9f1fc; color:#1758a4; }
+.sol-notice #textoAviso { color:var(--sol-muted); line-height:1.65; }
+.sol-notice [hidden], .sol-form-error[hidden], .sol-field-error[hidden] { display:none !important; }
+.sol-notice .btn { flex:1; }
+.sol-form-error { grid-column:1/-1; background:#fff1f0; border:1px solid #f2c3bd; color:#9f2319; padding:.8rem 1rem; border-radius:8px; }
+.sol-field-error { display:block; color:#b42318; margin-top:.35rem; font-size:.82rem; }
+.solperu-app .form-control[aria-invalid="true"] { border-color:#b42318; }

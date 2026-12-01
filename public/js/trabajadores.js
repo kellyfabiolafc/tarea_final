@@ -20,7 +20,7 @@ const listarTrabajadores = async () => {
     const resultado = await respuesta.json();
 
     if (!resultado.ok) {
-      alert(resultado.message);
+      mostrarError(resultado.message);
       return;
     }
 
@@ -33,7 +33,7 @@ const listarTrabajadores = async () => {
     mostrarTrabajadores(trabajadores);
   } catch (e) {
     console.error(e);
-    alert("Error al listar trabajadores");
+    mostrarError("Error al listar trabajadores");
   }
 };
 
@@ -111,7 +111,7 @@ buscar.addEventListener("input", () => {
 
 btnNuevo.addEventListener("click", () => {
   formTrabajador.reset();
-
+  limpiarErrorRegistro();
   dialogTrabajador.showModal();
 });
 
@@ -127,6 +127,12 @@ const crearTrabajador = async (event) => {
   // Evitar que se recargue la página
 
   event.preventDefault();
+  limpiarErrorRegistro();
+  if (!formTrabajador.checkValidity()) {
+    const campo = formTrabajador.querySelector(":invalid");
+    mostrarErrorRegistro(campo.validationMessage, campo);
+    return;
+  }
 
   try {
     // Obtener los datos del formulario
@@ -166,11 +172,10 @@ const crearTrabajador = async (event) => {
     // Verificar si se registró correctamente
 
     if (!resultado.ok) {
-      alert(resultado.message);
+      mostrarErrorRegistro(resultado.message);
       return;
     }
 
-    alert("Trabajador registrado correctamente");
 
     // Limpiar y cerrar el formulario
 
@@ -183,9 +188,11 @@ const crearTrabajador = async (event) => {
     // Actualizar la tabla
 
     await listarTrabajadores();
+
+    mostrarExito("¡Registro exitoso!", "El trabajador ha sido registrado correctamente en el sistema.");
   } catch (e) {
     console.error(e);
-    alert("Error al registrar trabajador");
+    mostrarErrorRegistro("Error al registrar trabajador");
   }
 };
 
@@ -196,3 +203,31 @@ formTrabajador.addEventListener("submit", crearTrabajador);
 // PASO 9: Listar trabajadores al iniciar la página
 
 listarTrabajadores();
+
+// Validación visual: mantiene las reglas del formulario y del servidor.
+const fechaNacimiento = document.getElementById("fechanacimiento");
+const hoy = new Date();
+fechaNacimiento.max = `${hoy.getFullYear()}-${String(hoy.getMonth()+1).padStart(2,"0")}-${String(hoy.getDate()).padStart(2,"0")}`;
+const errorRegistro = document.getElementById("errorRegistro");
+const limpiarErrorRegistro = () => {
+    errorRegistro.hidden = true;
+    errorRegistro.textContent = "";
+    formTrabajador.querySelectorAll("[aria-invalid]").forEach(campo => campo.removeAttribute("aria-invalid"));
+    const errorFecha = document.getElementById("errorFecha");
+    if (errorFecha) errorFecha.hidden = true;
+};
+const mostrarErrorRegistro = (texto, campo) => {
+    if (!campo && /fecha/i.test(texto)) campo = fechaNacimiento;
+    if (!campo && /dni/i.test(texto)) campo = document.getElementById("dni");
+    if (campo === fechaNacimiento && campo.validity.rangeOverflow) texto = "La fecha de nacimiento no puede ser posterior a hoy.";
+    const errorFecha = document.getElementById("errorFecha");
+    if (campo === fechaNacimiento && errorFecha) {
+        errorFecha.textContent = texto;
+        errorFecha.hidden = false;
+    } else {
+        errorRegistro.textContent = texto;
+        errorRegistro.hidden = false;
+    }
+    if (campo) { campo.setAttribute("aria-invalid", "true"); campo.focus(); }
+};
+formTrabajador.addEventListener("input", limpiarErrorRegistro);
