@@ -187,8 +187,45 @@ VALUES
 (9, 'Promover certificaciones profesionales'),
 (9, 'Desarrollar habilidades laborales');
 
+-- MODIFICAR TABLA
+ALTER TABLE trabajadores
+ADD COLUMN genero CHAR(1) NULL AFTER nombres,
+ADD COLUMN fechanacimiento DATE NULL AFTER genero,
+ADD COLUMN tipocontrato ENUM('directo', 'tercero') NULL AFTER fechanacimiento;
+
+-- ACTUALIZAR LOS 9 TRABAJADORES CANDIDATOS
+
+UPDATE trabajadores SET genero='M', fechanacimiento='1985-03-15', tipocontrato='directo' WHERE id=1;
+UPDATE trabajadores SET genero='F', fechanacimiento='1990-07-20', tipocontrato='directo' WHERE id=2;
+UPDATE trabajadores SET genero='M', fechanacimiento='1988-05-12', tipocontrato='tercero' WHERE id=3;
+UPDATE trabajadores SET genero='F', fechanacimiento='1992-08-25', tipocontrato='directo' WHERE id=4;
+UPDATE trabajadores SET genero='M', fechanacimiento='1987-02-10', tipocontrato='tercero' WHERE id=5;
+UPDATE trabajadores SET genero='F', fechanacimiento='1995-11-18', tipocontrato='directo' WHERE id=6;
+UPDATE trabajadores SET genero='M', fechanacimiento='1989-04-22', tipocontrato='directo' WHERE id=7;
+UPDATE trabajadores SET genero='F', fechanacimiento='1993-09-14', tipocontrato='tercero' WHERE id=8;
+UPDATE trabajadores SET genero='M', fechanacimiento='1986-06-30', tipocontrato='directo' WHERE id=9;
 
 
+-- ACTUALIZAR LOS 20 TRABAJADORES NO CANDIDATOS
 
-
+UPDATE trabajadores SET genero='M', fechanacimiento='1998-01-12', tipocontrato='directo' WHERE id=10;
+UPDATE trabajadores SET genero='F', fechanacimiento='1996-02-18', tipocontrato='tercero' WHERE id=11;
+UPDATE trabajadores SET genero='M', fechanacimiento='1994-03-25', tipocontrato='directo' WHERE id=12;
+UPDATE trabajadores SET genero='F', fechanacimiento='1999-04-16', tipocontrato='tercero' WHERE id=13;
+UPDATE trabajadores SET genero='M', fechanacimiento='1988-05-20', tipocontrato='directo' WHERE id=14;
+UPDATE trabajadores SET genero='F', fechanacimiento='1991-06-15', tipocontrato='directo' WHERE id=15;
+UPDATE trabajadores SET genero='M', fechanacimiento='1997-07-23', tipocontrato='tercero' WHERE id=16;
+UPDATE trabajadores SET genero='F', fechanacimiento='1995-08-11', tipocontrato='directo' WHERE id=17;
+UPDATE trabajadores SET genero='M', fechanacimiento='1993-09-17', tipocontrato='tercero' WHERE id=18;
+UPDATE trabajadores SET genero='F', fechanacimiento='2000-10-08', tipocontrato='directo' WHERE id=19;
+UPDATE trabajadores SET genero='M', fechanacimiento='1987-11-21', tipocontrato='directo' WHERE id=20;
+UPDATE trabajadores SET genero='F', fechanacimiento='1992-12-14', tipocontrato='tercero' WHERE id=21;
+UPDATE trabajadores SET genero='M', fechanacimiento='1998-01-19', tipocontrato='directo' WHERE id=22;
+UPDATE trabajadores SET genero='F', fechanacimiento='1996-02-24', tipocontrato='tercero' WHERE id=23;
+UPDATE trabajadores SET genero='M', fechanacimiento='1989-03-10', tipocontrato='directo' WHERE id=24;
+UPDATE trabajadores SET genero='F', fechanacimiento='1994-04-28', tipocontrato='directo' WHERE id=25;
+UPDATE trabajadores SET genero='M', fechanacimiento='1990-05-13', tipocontrato='tercero' WHERE id=26;
+UPDATE trabajadores SET genero='F', fechanacimiento='2001-06-07', tipocontrato='directo' WHERE id=27;
+UPDATE trabajadores SET genero='M', fechanacimiento='1997-07-16', tipocontrato='tercero' WHERE id=28;
+UPDATE trabajadores SET genero='F', fechanacimiento='1999-08-29', tipocontrato='directo' WHERE id=29;
 
